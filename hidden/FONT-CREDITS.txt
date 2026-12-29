@@ -1,0 +1,6 @@
+Overused Grotesk by RandomMaerks, SIL Open Font License 1.1.
+https://github.com/RandomMaerks/Overused-Grotesk
+
+Anek Devanagari by Ek Type, SIL Open Font License 1.1. Narrowed, set to weight 800 and subset for this site
+under the name "Anek Sign". The full licence is in assets/fonts/anek-OFL.txt.
+https://github.com/EkType/Anek
