@@ -26,9 +26,11 @@
 try { if (localStorage.getItem('ac-hidden-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
 if (innerWidth <= 760 && innerWidth / innerHeight < .9) document.documentElement.classList.add('hand');
 if (location.hash && location.hash !== '#home') document.documentElement.classList.add('deep');
+const modelRevisions = {"shatabdi":"4421f9be07a8","temple":"e34abcc21d6a","mahakumbh":"e08d7deed1ab","relief":"5b9607bd0355","mural":"9a4e402e9bd2","leaf":"68748728f5c5","palace":"f7ea468f08f3","steelwall":"aee1d34832af","mahelav":"c22f5d2d29c2","portrait":"df72874f26d2","arch":"49c943fef18f","pillars":"8afe42156006","ocean":"b04d0ed82936","colour":"d03f62878c36","canopy":"bd4b8f2c09ff","stone":"b70fb1aed5e6","agra":"32bb2cb34aac","tabla":"bda145ac29ac","cow":"8d1360485233"};
+const setURL = (name, ext) => 'assets/set/' + name + ext + '?v=' + modelRevisions[name];
 // The first model starts to travel before the scripts do.
-{ const [page, id] = location.hash.slice(1).split('/'), name = page === 'contact' ? 'cow' : page === 'work' ? 'tabla' : page === 'project' && ["shatabdi","temple","mahakumbh","relief","mural","leaf","palace","steelwall","mahelav","portrait","arch","pillars","ocean","colour","canopy","stone","agra","tabla"].includes(id) ? id : 'shatabdi';
-  if (!page || page !== 'work' || !id) for (const f of [name + '.mesh', name + (page !== 'work' && innerWidth * Math.min(devicePixelRatio, 2) > 1100 ? '-l.avif' : '-s.avif')]) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'fetch', crossOrigin: 'anonymous', href: 'assets/set/' + f })); }
+{ const [page, id] = location.hash.slice(1).split('/'), name = page === 'contact' ? 'cow' : page === 'work' ? 'tabla' : page === 'project' && id !== 'cow' && Object.prototype.hasOwnProperty.call(modelRevisions,id) ? id : 'shatabdi';
+  if (!page || page !== 'work' || !id) for (const f of ['.mesh', (page !== 'work' && innerWidth * Math.min(devicePixelRatio, 2) > 1100 ? '-l.avif' : '-s.avif')]) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'fetch', crossOrigin: 'anonymous', href: setURL(name, f) })); }
 </script>
 <link rel="preload" href="assets/fonts/anek-sign.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/OverusedGrotesk-VF.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +41,7 @@ if (location.hash && location.hash !== '#home') document.documentElement.classLi
 { const c = document.documentElement.classList, go = () => c.add('lettered');
   if (document.fonts) Promise.all(['800 30px "Anek Sign"', '450 17px "Overused Grotesk"'].map((f) => document.fonts.load(f))).then(go, go), setTimeout(go, 1500); else go(); }
 </script>
-<script defer src="app.js?v=dc0a3ecbb7ae"></script>
+<script defer src="app.js?v=ce819f2007c2"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
