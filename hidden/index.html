@@ -34,14 +34,14 @@ const setURL = (name, ext) => 'assets/set/' + name + ext + '?v=' + modelRevision
 </script>
 <link rel="preload" href="assets/fonts/anek-sign.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/OverusedGrotesk-VF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=eb619ec217da">
+<link rel="stylesheet" href="styles.css?v=8c34222e823d">
 <noscript><style>header,.cap.on{visibility:visible!important}.rooms,#work{height:auto}.cap{position:static;opacity:1;visibility:visible;padding:20px}#walk{display:none}</style></noscript>
 <script>
 // Words appear in their own letters, never in a stand-in that then moves.
 { const c = document.documentElement.classList, go = () => c.add('lettered');
   if (document.fonts) Promise.all(['800 30px "Anek Sign"', '450 17px "Overused Grotesk"'].map((f) => document.fonts.load(f))).then(go, go), setTimeout(go, 1500); else go(); }
 </script>
-<script defer src="app.js?v=ce819f2007c2"></script>
+<script defer src="app.js?v=1bfba3008ff0"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -53,11 +53,39 @@ const setURL = (name, ext) => 'assets/set/' + name + ext + '?v=' + modelRevision
 </script>
 <svg id="title" aria-hidden="true"><text>Abhinav</text><text text-anchor="end">Creations</text></svg>
 <script>
-// On a phone the name is there from the first moment, exactly where the set will paint it.
-{ const t = document.getElementById('title'), c = document.documentElement.classList;
-  if (!c.contains('hand') || c.contains('deep')) t.remove(); else {
-    const w = t.clientWidth, h = t.clientHeight, foot = Math.min(.7, Math.max(.54, (h - 254) / h)) * h, s = Math.min((w - 32) / 3.124, (foot - 58) * .4 / 1.56), H = s * 1.56, top = foot - Math.min(foot - 62 - H + s * .074, 3.3 * w / 4.3), y = Math.min(top + s * .074, 66 + H + (top - 58 - H) * .62);
-    [...t.children].forEach((e, i) => { e.setAttribute('x', i ? w - 16 : 16); e.setAttribute('y', i ? y : y - s * .82); e.setAttribute('font-size', s); }); } }
+// The opening SVG and the WebGL texture share the same baselines, even
+// when the fonts arrive well before the stage.
+function phoneTitle(w, h, pen) {
+  pen.font = '800 100px "Anek Sign"';
+  const first = pen.measureText('Abhinav'), last = pen.measureText('Creations');
+  const leading = Math.max(.82, (first.actualBoundingBoxDescent + last.actualBoundingBoxAscent) / 100 + .075);
+  const down = Math.max(0, last.actualBoundingBoxDescent) / 100;
+  const height = first.actualBoundingBoxAscent / 100 + leading + down;
+  const base = Math.min(.7, Math.max(.54, (h - 254) / h)) * h;
+  const gap = Math.min(16, Math.max(6, h * .014));
+  const s = Math.min((w - 32) * 100 / last.width, (base - 58) * .4 / height);
+  const H = s * height, top = Math.round(base) - Math.min(base - 62 - H - gap, 3.3 * w / 4.3);
+  const baseline = Math.min(top - gap, 66 + H + (top - 58 - H) * .62) - s * down;
+  return { h:H, gap, s, leading, baseline };
+}
+{
+  const t = document.getElementById('title'), c = document.documentElement.classList;
+  if (!c.contains('hand') || c.contains('deep')) t.remove();
+  else {
+    const place = () => {
+      if (!t.isConnected) return;
+      const w = t.clientWidth;
+      const {s, leading, baseline} = phoneTitle(w, t.clientHeight, document.createElement('canvas').getContext('2d'));
+      [...t.children].forEach((e, i) => {
+        e.setAttribute('x', i ? w - 16 : 16);
+        e.setAttribute('y', i ? baseline : baseline - s * leading);
+        e.setAttribute('font-size', s);
+      });
+    };
+    place();
+    document.fonts?.load('800 100px "Anek Sign"').then(place, place);
+  }
+}
 </script>
 
 <header>
