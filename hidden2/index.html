@@ -24,12 +24,6 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
 <script>
 try { if (localStorage.getItem('ac-hidden2-theme') === 'light') { document.documentElement.dataset.theme = 'light'; document.getElementById('theme-meta').content = '#9E2D4B'; } } catch {}
-try {
-  if (!localStorage.getItem('ac-hidden2-light-seen') && !localStorage.getItem('ac-hidden2-theme') && (!location.hash || location.hash === '#home')) {
-    document.documentElement.classList.add('introduce-light');
-    localStorage.setItem('ac-hidden2-light-seen','1');
-  }
-} catch {}
 if (innerWidth <= 760 && innerWidth / innerHeight < .9) document.documentElement.classList.add('hand');
 if (location.hash && location.hash !== '#home') document.documentElement.classList.add('deep');
 const modelRevisions = {"shatabdi":"4421f9be07a8","temple":"e34abcc21d6a","mahakumbh":"58a77ea04a4e","relief":"5b9607bd0355","mural":"9a4e402e9bd2","leaf":"68748728f5c5","palace":"f7ea468f08f3","steelwall":"aee1d34832af","mahelav":"c22f5d2d29c2","portrait":"df72874f26d2","arch":"20fdd316b97b","pillars":"8afe42156006","ocean":"b04d0ed82936","colour":"d03f62878c36","canopy":"bd4b8f2c09ff","stone":"913f7f1e7cbe","agra":"32bb2cb34aac","tabla":"e2f45c13a6ca","cow":"8d1360485233"};
@@ -40,14 +34,14 @@ const setURL = (name, ext) => 'assets/set/' + name + ext + '?v=' + modelRevision
 </script>
 <link rel="preload" href="assets/fonts/anek-sign.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/OverusedGrotesk-VF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=a7d5f0e4da1e">
+<link rel="stylesheet" href="styles.css?v=b2dab3155ba9">
 <noscript><style>header,.cap.on{visibility:visible!important}.rooms,#work{height:auto}.cap{position:static;opacity:1;visibility:visible;padding:20px}#walk{display:none}</style></noscript>
 <script>
 // Words appear in their own letters, never in a stand-in that then moves.
 { const c = document.documentElement.classList, go = () => c.add('lettered');
   if (document.fonts) Promise.all(['800 30px "Anek Sign"', '450 17px "Overused Grotesk"'].map((f) => document.fonts.load(f))).then(go, go), setTimeout(go, 1500); else go(); }
 </script>
-<script defer src="app.js?v=c6e11c4aa688"></script>
+<script defer src="app.js?v=f71b20f1fd93"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -107,7 +101,7 @@ function phoneTitle(w, h, pen, floor) {
 <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M26 26H14A11 11 0 1 1 25 15V37A11 11 0 1 1 14 26H38A11 11 0 1 1 27 37V15A11 11 0 1 1 38 26Z"/></svg>
 <span>Abhinav Creations</span>
 </a>
-<nav aria-label="Main"><a class="at-home" href="#home">Home</a><a href="#work">Work</a><a href="#studio">Studio</a><a href="#contact">Contact</a><a class="dock-chat" href="https://wa.me/919149087019" target="_blank" rel="noopener" aria-label="WhatsApp the studio">WhatsApp</a></nav>
+<nav aria-label="Main"><a class="at-home" href="#home">Home</a><a href="#work">Work</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
 <button id="theme-btn" type="button" aria-label="See it by day"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sun" d="M12 7.2a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6ZM12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/><path class="moon" d="M20 14.2A8.4 8.4 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2Z"/></svg></button>
 </header>
 
@@ -116,10 +110,10 @@ function phoneTitle(w, h, pen, floor) {
 <section id="home" class="view" aria-label="Walk through the work">
 <h1 class="sr">Abhinav Creations</h1>
 <div class="rooms">
-<article class="cap on" data-room="0"><h2 class="sr">Shatabdi Samaroh</h2><p class="big">Stages, gateways, murals and sculpture, designed and built across India for over two decades.</p><div class="links"><a class="solid" data-chat href="https://wa.me/919149087019" target="_blank" rel="noopener">WhatsApp the studio</a><a href="#project/shatabdi">View Shatabdi Samaroh</a><button type="button" data-site="toggle">See the photo</button></div></article>
-<article class="cap" data-room="1"><h2 class="sr">Mahakumbh gateway</h2><p class="big">A gateway 1,000 feet long and 90 feet high in Prayagraj.</p><div class="links"><a href="#project/mahakumbh">View project</a><button type="button" data-site="toggle">See the photo</button></div></article>
-<article class="cap" data-room="2"><h2 class="sr">Janakpuri Mahotsav</h2><p class="big">Lanterns light the aisle for the wedding of Ram and Sita in Agra.</p><div class="links"><a href="#project/agra">View project</a><button type="button" data-site="toggle">See the photo</button></div></article>
-<article class="cap" data-room="3"><h2 class="sr">Mahakaal Temple replica</h2><p class="big">A red spire rises above two tiers of illuminated columns for Ganpati Utsav in Nashik.</p><div class="links"><a href="#project/temple">View project</a><button type="button" data-site="toggle">See the photo</button></div></article><article class="cap" data-room="4" data-plain><h2>Explore the collection</h2><p class="pick">Choose a project to see it up close.</p><div class="links"><a class="solid" href="#work">All 18 projects</a><a href="#studio">Meet the studio</a></div></article>
+<article class="cap on" data-room="0"><h2 class="sr">Shatabdi Samaroh</h2><p class="big">Stages, gateways and sculpture, built across India for over two decades.</p><div class="links"><a class="solid" data-chat href="https://wa.me/919149087019" target="_blank" rel="noopener">WhatsApp the studio</a><a href="#project/shatabdi" aria-label="View project, Shatabdi Samaroh">View project</a></div></article>
+<article class="cap" data-room="1"><h2 class="sr">Mahakumbh gateway</h2><p class="big">A gateway 1,000 feet long and 90 feet high in Prayagraj.</p><div class="links"><a href="#project/mahakumbh" aria-label="View project, Mahakumbh gateway">View project</a></div></article>
+<article class="cap" data-room="2"><h2 class="sr">Janakpuri Mahotsav</h2><p class="big">Lanterns light the aisle for the wedding of Ram and Sita in Agra.</p><div class="links"><a href="#project/agra" aria-label="View project, Janakpuri Mahotsav">View project</a></div></article>
+<article class="cap" data-room="3"><h2 class="sr">Mahakaal Temple replica</h2><p class="big">A red spire rises above two tiers of illuminated columns for Ganpati Utsav in Nashik.</p><div class="links"><a href="#project/temple" aria-label="View project, Mahakaal Temple replica">View project</a></div></article><article class="cap" data-room="4" data-plain><h2>Explore the collection</h2><div class="links"><a class="solid" href="#work">All 18 projects</a><a href="#studio">Meet the studio</a></div></article>
 </div>
 <div id="exhibits" hidden></div>
 <div id="doors" role="group" aria-label="Rooms"></div>
@@ -134,7 +128,6 @@ function phoneTitle(w, h, pen, floor) {
 <div class="cap on" id="now">
 <a id="now-link" href="#work"><strong class="sr"></strong><span class="see">View project</span><small></small></a>
 <button type="button" id="desktop-next"><span class="count"></span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m5 2 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-<span id="gallery-hint">Scroll or drag</span>
 </div>
 <div class="cap on" id="here"><p class="big"></p><div class="links"><a class="solid" href="#work">View project</a><button type="button" data-names>All projects</button><button type="button" id="browse-next"><span class="count"></span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m5 2 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></div>
 <ol id="names" aria-label="All projects" hidden></ol>
@@ -147,7 +140,7 @@ function phoneTitle(w, h, pen, floor) {
 <section id="studio" class="view" hidden>
 <div class="making">
 <h1 class="sr">Studio</h1>
-<article class="cap" data-step="0"><h2>Abhinav Creations</h2><p>Our artists and builders take each set from the first drawing to installation. See how we made Shatabdi Samaroh.</p></article>
+<article class="cap" data-step="0"><h2>Abhinav Creations</h2><p>See how our artists and builders made the stage for Shatabdi Samaroh.</p></article>
 <article class="cap" data-step="1"><h2>Painting the arches</h2><p>Once the panels are in place, our artists paint the ornament by hand from the scaffold.</p></article>
 <article class="cap" data-step="2"><h2>Setting the backdrop</h2><p>The backdrop comes into place behind the central arch.</p></article>
 <article class="cap" data-step="3"><h2>Opening day</h2><p>The finished stage, ready for the ceremony.</p></article>
