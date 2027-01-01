@@ -25,83 +25,43 @@
 <script>
 try { if (localStorage.getItem('ac-hidden2-theme') === 'light') { document.documentElement.dataset.theme = 'light'; document.getElementById('theme-meta').content = '#9E2D4B'; } } catch {}
 if (innerWidth <= 760 && innerWidth / innerHeight < .9) document.documentElement.classList.add('hand');
-if (location.hash && location.hash !== '#home') document.documentElement.classList.add('deep');
-const modelRevisions = {"shatabdi":"4421f9be07a8","temple":"e34abcc21d6a","mahakumbh":"58a77ea04a4e","relief":"5b9607bd0355","mural":"9a4e402e9bd2","leaf":"68748728f5c5","palace":"f7ea468f08f3","steelwall":"aee1d34832af","mahelav":"c22f5d2d29c2","portrait":"df72874f26d2","arch":"20fdd316b97b","pillars":"8afe42156006","ocean":"b04d0ed82936","colour":"d03f62878c36","canopy":"bd4b8f2c09ff","stone":"913f7f1e7cbe","agra":"32bb2cb34aac","tabla":"e2f45c13a6ca","cow":"8d1360485233"};
+if ((location.hash && location.hash !== '#home') || performance.getEntriesByType('navigation')[0]?.type !== 'navigate') document.documentElement.classList.add('deep');
+const modelRevisions = {"mahakumbh":"58a77ea04a4e","temple":"e34abcc21d6a","palace":"f7ea468f08f3","mahelav":"c22f5d2d29c2","agra":"32bb2cb34aac","shatabdi":"4421f9be07a8","tabla":"e2f45c13a6ca","ocean":"b04d0ed82936","canopy":"bd4b8f2c09ff","stone":"913f7f1e7cbe","arch":"20fdd316b97b","pillars":"8afe42156006","mural":"9a4e402e9bd2","leaf":"68748728f5c5","steelwall":"aee1d34832af","relief":"5b9607bd0355","portrait":"df72874f26d2","colour":"d03f62878c36"};
 const setURL = (name, ext) => 'assets/set/' + name + ext + '?v=' + modelRevisions[name];
 // The first model starts to travel before the scripts do.
-{ const [page, id] = location.hash.slice(1).split('/'), name = page === 'contact' ? 'cow' : page === 'work' ? 'mahakumbh' : page === 'project' && id !== 'cow' && Object.prototype.hasOwnProperty.call(modelRevisions,id) ? id : 'shatabdi';
-  if (!page || page !== 'work' || !id) for (const f of ['.mesh', (page !== 'work' && innerWidth * Math.min(devicePixelRatio, 2) > 1100 ? '-l.avif' : '-s.avif')]) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'fetch', crossOrigin: 'anonymous', href: setURL(name, f) })); }
+{ const [page, id] = location.hash.slice(1).split('/'), name = page === 'work' ? 'mahakumbh' : page === 'project' && id !== 'cow' && Object.prototype.hasOwnProperty.call(modelRevisions,id) ? id : 'shatabdi';
+  if ((page !== 'project' || name === id) && (page !== 'work' || !id)) for (const f of ['.mesh', (page !== 'work' && innerWidth * Math.min(devicePixelRatio, 2) > 1100 ? '-l.avif' : '-s.avif')]) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'fetch', crossOrigin: 'anonymous', href: setURL(name, f) })); }
 </script>
 <link rel="preload" href="assets/fonts/anek-sign.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/OverusedGrotesk-VF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=b2dab3155ba9">
+<link rel="stylesheet" href="styles.css?v=22d8623d67d7">
 <noscript><style>header,.cap.on{visibility:visible!important}.rooms,#work{height:auto}.cap{position:static;opacity:1;visibility:visible;padding:20px}#walk{display:none}</style></noscript>
 <script>
 // Words appear in their own letters, never in a stand-in that then moves.
 { const c = document.documentElement.classList, go = () => c.add('lettered');
   if (document.fonts) Promise.all(['800 30px "Anek Sign"', '450 17px "Overused Grotesk"'].map((f) => document.fonts.load(f))).then(go, go), setTimeout(go, 1500); else go(); }
 </script>
-<script defer src="app.js?v=f71b20f1fd93"></script>
+<script defer src="app.js?v=a47c05dfdb2a"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <canvas id="set" aria-hidden="true"></canvas>
 <div id="stills" aria-hidden="true"></div>
-<template id="opener"><picture><source media="(max-width: 760px) and (max-aspect-ratio: 9/10)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><source type="image/avif" srcset="assets/img/work-ceremonial.avif"><img id="first" src="assets/img/work-ceremonial.webp" alt="The Shatabdi Samaroh stage, lit for the ceremony" width="1344" height="756" fetchpriority="high"></picture></template>
+<div id="intro" aria-hidden="true"><div><span>Abhinav</span><span>Creations</span></div></div>
 <script>
-{ const p = document.getElementById('opener');
-  if (!document.documentElement.matches('.deep,.hand') && !matchMedia('(prefers-reduced-motion: reduce)').matches) p.replaceWith(p.content); }
+if (document.documentElement.matches('.hand:not(.deep)')) {
+  const img = new Image();
+  img.id = 'opening-still'; img.fetchPriority = 'high'; img.alt = '';
+  img.src = 'assets/img/opening-' + document.documentElement.dataset.theme + '.webp';
+  document.getElementById('intro').append(img);
+} else document.getElementById('intro').remove();
 </script>
-<svg id="title" aria-hidden="true"><text>Abhinav</text><text text-anchor="end">Creations</text></svg>
-<script>
-// The opening SVG and the WebGL texture share the same baselines, even
-// when the fonts arrive well before the stage.
-function phoneTitle(w, h, pen, floor) {
-  pen.font = '800 100px "Anek Sign"';
-  const first = pen.measureText('Abhinav'), last = pen.measureText('Creations');
-  const leading = Math.max(.82, (first.actualBoundingBoxDescent + last.actualBoundingBoxAscent) / 100 + .075);
-  const down = Math.max(0, last.actualBoundingBoxDescent) / 100;
-  const height = first.actualBoundingBoxAscent / 100 + leading + down;
-  const base = floor ?? Math.min(.7, Math.max(.54, (h - 254) / h)) * h;
-  const gap = Math.min(16, Math.max(6, h * .014));
-  const s = Math.min((w - 32) * 100 / last.width, (base - 58) * .4 / height);
-  const H = s * height, top = Math.round(base) - Math.min(base - 62 - H - gap, 3.3 * w / 4.3);
-  const baseline = Math.min(top - gap, 66 + H + (top - 58 - H) * .62) - s * down;
-  return { h:H, gap, s, leading, baseline, top };
-}
-{
-  const t = document.getElementById('title'), c = document.documentElement.classList;
-  if (!c.contains('hand') || c.contains('deep')) t.remove();
-  else {
-    const still = document.createElement('img');
-    still.id = 'opening-still'; still.alt = ''; still.fetchPriority = 'high';
-    still.src = 'assets/img/opening-' + document.documentElement.dataset.theme + '.webp';
-    t.before(still);
-    const place = () => {
-      if (!t.isConnected) return;
-      const w = t.clientWidth;
-      const {s, leading, baseline, top} = phoneTitle(w, t.clientHeight, document.createElement('canvas').getContext('2d'));
-      const base = Math.min(.7, Math.max(.54, (t.clientHeight - 254) / t.clientHeight)) * t.clientHeight;
-      still.style.top = base + 'px';
-      still.style.height = Math.max(1, base - top) * (569 / 780) * 4.3 / 3.3 + 'px';
-      [...t.children].forEach((e, i) => {
-        e.setAttribute('x', i ? w - 16 : 16);
-        e.setAttribute('y', i ? baseline : baseline - s * leading);
-        e.setAttribute('font-size', s);
-      });
-    };
-    place();
-    document.fonts?.load('800 100px "Anek Sign"').then(place, place);
-  }
-}
-</script>
-
 <header>
 <a class="brand" href="#home" aria-label="Abhinav Creations, home">
 <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M26 26H14A11 11 0 1 1 25 15V37A11 11 0 1 1 14 26H38A11 11 0 1 1 27 37V15A11 11 0 1 1 38 26Z"/></svg>
 <span>Abhinav Creations</span>
 </a>
-<nav aria-label="Main"><a class="at-home" href="#home">Home</a><a href="#work">Work</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#studio">Studio</a><a class="solid" href="#contact">Enquire</a></nav>
 <button id="theme-btn" type="button" aria-label="See it by day"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sun" d="M12 7.2a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6ZM12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/><path class="moon" d="M20 14.2A8.4 8.4 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2Z"/></svg></button>
 </header>
 
@@ -110,54 +70,52 @@ function phoneTitle(w, h, pen, floor) {
 <section id="home" class="view" aria-label="Walk through the work">
 <h1 class="sr">Abhinav Creations</h1>
 <div class="rooms">
-<article class="cap on" data-room="0"><h2 class="sr">Shatabdi Samaroh</h2><p class="big">Stages, gateways and sculpture, built across India for over two decades.</p><div class="links"><a class="solid" data-chat href="https://wa.me/919149087019" target="_blank" rel="noopener">WhatsApp the studio</a><a href="#project/shatabdi" aria-label="View project, Shatabdi Samaroh">View project</a></div></article>
-<article class="cap" data-room="1"><h2 class="sr">Mahakumbh gateway</h2><p class="big">A gateway 1,000 feet long and 90 feet high in Prayagraj.</p><div class="links"><a href="#project/mahakumbh" aria-label="View project, Mahakumbh gateway">View project</a></div></article>
-<article class="cap" data-room="2"><h2 class="sr">Janakpuri Mahotsav</h2><p class="big">Lanterns light the aisle for the wedding of Ram and Sita in Agra.</p><div class="links"><a href="#project/agra" aria-label="View project, Janakpuri Mahotsav">View project</a></div></article>
-<article class="cap" data-room="3"><h2 class="sr">Mahakaal Temple replica</h2><p class="big">A red spire rises above two tiers of illuminated columns for Ganpati Utsav in Nashik.</p><div class="links"><a href="#project/temple" aria-label="View project, Mahakaal Temple replica">View project</a></div></article><article class="cap" data-room="4" data-plain><h2>Explore the collection</h2><div class="links"><a class="solid" href="#work">All 18 projects</a><a href="#studio">Meet the studio</a></div></article>
+<article class="cap on" data-room="0"><h2 class="sr">Shatabdi Samaroh</h2><p class="big">Gateways, stages and art, built across India.</p></article>
+<article class="cap" data-room="1"><h2 class="sr">Mahakumbh gateway</h2><p class="meta">Prayagraj, 2025</p><p class="big">1,000 feet long and 90 feet high.</p><a href="#project/mahakumbh" aria-label="View project, Mahakumbh gateway">View project</a></article>
+<article class="cap" data-room="2"><h2 class="sr">Janakpuri Mahotsav</h2><p class="meta">Agra</p><p class="big">A palace for the wedding of Ram and Sita.</p><a href="#project/agra" aria-label="View project, Janakpuri Mahotsav">View project</a></article>
+<article class="cap" data-room="3"><h2 class="sr">Mahakaal Temple replica</h2><p class="meta">Nashik, 2025</p><p class="big">Built for Ganpati Utsav.</p><a href="#project/temple" aria-label="View project, Mahakaal Temple replica">View project</a></article>
 </div>
-<div id="exhibits" hidden></div>
-<div id="doors" role="group" aria-label="Rooms"></div>
-<button id="walk" type="button">Walk in<small>1 of 5</small></button>
+<a id="enter-stage" href="#project/shatabdi" aria-label="View Shatabdi Samaroh"></a>
+<button id="walk" class="forward" type="button">Walk in</button>
+<div id="doors" hidden><h2>Find something like yours</h2><div></div></div>
 </section>
-
-<section id="work" class="view" aria-label="Work" hidden>
-<div class="pin">
+<section id="work" class="view" hidden>
 <h1 class="sr">Work</h1>
-<div class="tools"><div id="kinds" role="group" aria-label="Disciplines"></div><button id="names-btn" type="button" aria-expanded="false" aria-controls="names">Project list</button></div>
-<div id="line" aria-hidden="true"></div>
-<div class="cap on" id="now">
-<a id="now-link" href="#work"><strong class="sr"></strong><span class="see">View project</span><small></small></a>
-<button type="button" id="desktop-next"><span class="count"></span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m5 2 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+<div class="pin">
+<div id="line" role="region" aria-label="Project models" tabindex="0"></div>
+<div id="now" class="cap on" aria-live="polite" aria-atomic="true"></div>
+<a id="now-link" class="forward" href="#project/mahakumbh">Step in</a>
 </div>
-<div class="cap on" id="here"><p class="big"></p><div class="links"><a class="solid" href="#work">View project</a><button type="button" data-names>All projects</button><button type="button" id="browse-next"><span class="count"></span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m5 2 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></div>
-<ol id="names" aria-label="All projects" hidden></ol>
-</div>
-<div class="sheet" id="index"><h2>All projects</h2></div>
+<div class="sheet" id="index"></div>
 </section>
-
 <section id="project" class="view" hidden></section>
-
 <section id="studio" class="view" hidden>
 <div class="making">
 <h1 class="sr">Studio</h1>
-<article class="cap" data-step="0"><h2>Abhinav Creations</h2><p>See how our artists and builders made the stage for Shatabdi Samaroh.</p></article>
-<article class="cap" data-step="1"><h2>Painting the arches</h2><p>Once the panels are in place, our artists paint the ornament by hand from the scaffold.</p></article>
-<article class="cap" data-step="2"><h2>Setting the backdrop</h2><p>The backdrop comes into place behind the central arch.</p></article>
-<article class="cap" data-step="3"><h2>Opening day</h2><p>The finished stage, ready for the ceremony.</p></article>
+<div class="cap on"><h2>Abhinav Creations</h2></div>
+<div class="cap"><h2>Painted by hand</h2></div>
+<div class="cap"><h2>Opening night</h2></div>
 </div>
 <div class="sheet" id="steps"></div>
 </section>
-
 <section id="contact" class="view" hidden>
-<div class="front"><h1 class="sr">Contact</h1>
-<div class="cap on"><p class="big">Tell us what you are planning, where it will be and when you need it.</p>
-<div class="links"><a class="solid" data-chat href="https://wa.me/919149087019" target="_blank" rel="noopener">WhatsApp the studio</a><a href="tel:+919149087019">Call us</a><a href="https://www.instagram.com/abhinavcreations/" target="_blank" rel="noopener">Instagram</a></div></div></div>
-<div class="sheet"><div id="numbers"></div><div class="links"><a href="mailto:abhinavcreations15@gmail.com">abhinavcreations15@gmail.com</a></div><p class="note">Send your event date, location and any drawings or site photographs by email or WhatsApp.</p></div>
+<div class="greeting"><span lang="hi">नमस्ते</span></div>
+<form id="brief" autocomplete="off">
+<h1><label for="occasion">What are you planning?</label></h1>
+<select id="occasion" aria-label="What are you planning?">
+<option value="">Choose an occasion</option>
+<option>Wedding</option><option>Religious event</option><option>Festival</option><option>Concert or show</option><option>Permanent art</option><option>Other</option>
+</select>
+<fieldset id="choices"><legend class="sr">What are you planning?</legend></fieldset>
+<div class="fields"><label>City<input id="city" type="text" maxlength="96" autocomplete="off" enterkeyhint="next"></label><label>Month<input id="month" type="text" maxlength="64" autocomplete="off" enterkeyhint="done"></label></div>
+<div id="reference" hidden><span></span> <button type="button">Remove</button></div>
+<button type="submit" class="solid">Send on WhatsApp</button>
+<div class="direct"><a href="tel:+919149087019">Call +91 91490 87019</a><a href="mailto:abhinavcreations15@gmail.com">abhinavcreations15@gmail.com</a></div>
+</form>
 </section>
 </main>
-
 <footer class="foot">
-<div class="credits"><span>© Abhinav Creations</span><a href="tel:+919149087019">+91 91490 87019</a><a href="https://www.instagram.com/abhinavcreations/" target="_blank" rel="noopener">Instagram</a><button id="top" type="button">Home</button></div>
+<div class="credits"><a href="tel:+919149087019">+91 91490 87019</a><a href="tel:+918979506800">+91 89795 06800</a><a href="mailto:abhinavcreations15@gmail.com">abhinavcreations15@gmail.com</a><a href="https://www.instagram.com/abhinavcreations/" target="_blank" rel="noopener">Instagram</a></div>
 <div class="foot-monument" aria-hidden="true"><div class="foot-word">Abhinav Creations</div><div class="foot-engrave engrave-on"><div class="foot-engrave-base"></div><div class="foot-engrave-lit"></div></div></div>
 </footer>
 <div role="status" id="notice"></div>
